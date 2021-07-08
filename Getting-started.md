@@ -27,4 +27,10 @@ mamba install -n kb_scrna_R_seurat3 r::rstudio
 
 6. Running
 - RStudio: Open `kb_seurat_pp.rmd` -> Fill parameters -> Knit<br/>
-- Command-line: Run `rmarkdown::render('kb_seurat_pp.rmd,....`) from R console. 
+- Command-line: Run `rmarkdown::render('kb_seurat_pp.rmd,....`) from R console.
+
+
+## Running the alignment needed for scRNA-seq (and RNA Velocity)
+
+The indexing and alignment for RNA Velocity can easily be performed with [the scRNA-seq workflow of seq2science](https://vanheeringen-lab.github.io/seq2science/content/workflows/scrna_seq.html).
+ 
