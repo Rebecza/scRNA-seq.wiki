@@ -7,12 +7,20 @@ This page outlines two options for transferring your Seurat object:
 - Transfer with SeuratDisk to a .h5ad file (a HDF5-based AnnData containing file).
 
 The different analyses in Seurat result in Seurat objects with a different build-up!
-For instance when processing for [RNA velocity](https://www.nature.com/articles/s41586-018-0414-6) or performing an [integrated Seurat](https://satijalab.org/seurat/archive/v3.2/integration.html) analysis. 
+For instance when processing for [RNA velocity](https://www.nature.com/articles/s41586-018-0414-6) or performing an [integrated Seurat](https://satijalab.org/seurat/archive/v3.2/integration.html) analysis, the assays in the object differ. 
+
 Raw counts and normalized counts can be stored as sparse matrices, to save disk space.
 
-### Needed dependencies:
+**Set up:**
+1. [Needed dependencies](https://github.com/Rebecza/scRNA-seq/wiki/X.-Python-transfer/_edit#needed-dependencies)
+2. [Transfer Seurat object (for SCEPIA)](https://github.com/Rebecza/scRNA-seq/wiki/X.-Python-transfer/_edit#transfer-seurat-object)
+3. [Transfer Seurat object for RNA Velocity](https://github.com/Rebecza/scRNA-seq/wiki/X.-Python-transfer/_edit#transfer-seurat-object-for-rna-velocity)
+4. TO DO: Transfer Seurat object from Integrated analyses
 
-In R make sure to load: 
+## Needed dependencies
+
+In R: 
+
 ```
 library(Seurat)
 library(Matrix)
@@ -20,7 +28,7 @@ library(Matrix)
 ## The object itself (we call it seuset!)
 seuset <- readRDS("path_to_file/Seurat_object.rds")
 ```
-In Python make sure to load:
+In Python:
 ```
 import anndata as ad
 import pandas as pd
@@ -31,7 +39,7 @@ import scipy.io
 import scanpy as sc
 ```
 
-## Saving matrices from Seurat object
+## Transfer Seurat object
 
 Steps in R to save important matrices: 
 
@@ -51,7 +59,6 @@ Steps in Python to build an AnnData object (**example for SCEPIA**):
 
 ```
 ## Load files:
-
 raw_counts = scipy.io.mmread("seuset_counts.mtx") ## Example for sparse matrices
 
 scaled_counts = np.asmatrix(pd.read_csv("seuset_scaled_counts.csv", index_col = 0))
@@ -60,7 +67,7 @@ featuredata = pd.read_csv("seuset_HVG.csv", index_col = 0)
 umap_embedding = np.asmatrix(pd.read_csv("seuset_umap_embedding.csv", index_col = 0))
 
 ## Built adata object:
-## matrices from Seurat need Transposing before adding.
+## matrices from Seurat need to be transposed before adding.
 ## Example with scaled data like we use for SCEPIA, for other downstream purposes you can replace the scaled matrices with raw/normalized count matrices 
 adata = ad.AnnData(X = scaled_counts.T,
                    obs = metadata,
@@ -77,7 +84,7 @@ adata.var['dispersions_norm'] = adata.var['vst.variance.standardized']
 adata.obs['louvain'] = adata.obs['seurat_clusters']
 ```
 
-## Saving matrices from Seurat object for RNA Velocity
+## Transfer Seurat object for RNA Velocity
 
 Steps in R to save important matrices: 
 
