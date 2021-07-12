@@ -3,8 +3,8 @@
 Explaining the transfer for different Seurat objects, to use in Python-based tools (like [scvelo](https://scvelo.readthedocs.io/) or [SCEPIA](https://github.com/vanheeringen-lab/scepia)).
 
 This page outlines two options for transferring your Seurat object:
-- Obtain the matrices from the Seurat object, load into an AnnData object in Python.
-- Transfer with SeuratDisk a .h5ad file (a HDF5-based AnnData containing file).
+- Save the matrices from the Seurat object, load into an AnnData object in Python.
+- Transfer with SeuratDisk to a .h5ad file (a HDF5-based AnnData containing file).
 
 The different analyses in Seurat result in Seurat objects with a different build-up!
 For instance when processing for [RNA velocity](https://www.nature.com/articles/s41586-018-0414-6) or performing an [integrated Seurat](https://satijalab.org/seurat/archive/v3.2/integration.html) analysis. 
