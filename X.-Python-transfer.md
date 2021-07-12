@@ -1,6 +1,6 @@
 # Transfer Seurat object to Python
 
-Explaining the transfer for different Seurat objects, to use in Python based tools (like [scvelo](https://scvelo.readthedocs.io/) or [SCEPIA](https://github.com/vanheeringen-lab/scepia)).
+Explaining the transfer for different Seurat objects, to use in Python-based tools (like [scvelo](https://scvelo.readthedocs.io/) or [SCEPIA](https://github.com/vanheeringen-lab/scepia)).
 
 This page outlines two options for transferring your Seurat object:
 - Obtain the matrices from the Seurat object, load into an AnnData object in Python.
