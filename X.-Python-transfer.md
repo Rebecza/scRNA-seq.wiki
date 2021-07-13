@@ -110,7 +110,7 @@ metadata = pd.read_csv(metadata_path, index_col = 0)
 featuredata = pd.read_csv(featuredata_path, index_col = 0)
 umap_embedding = np.asmatrix(pd.read_csv(umap_path, index_col = 0))
 
-## Building the adata object, matrices from Seurat need Transposing before adding.
+## Building the adata object, matrices from Seurat need to be transposed before adding.
 adata = ad.AnnData(X = raw_spliced.T,
                    obs = metadata,
                    var = featuredata
