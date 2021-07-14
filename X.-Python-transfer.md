@@ -17,6 +17,8 @@ Raw counts and normalized counts can be stored as sparse matrices, to save disk 
 3. [Transfer Seurat object for RNA Velocity](https://github.com/Rebecza/scRNA-seq/wiki/X.-Python-transfer/_edit#transfer-seurat-object-for-rna-velocity)
 4. TO DO: Transfer Seurat object from Integrated analyses
 
+![](https://github.com/Rebecza/scRNA-seq/blob/main/doc/SeuratS4-AnnDataH5AD_str_wb.png)
+
 ## Needed dependencies
 
 In R: 
