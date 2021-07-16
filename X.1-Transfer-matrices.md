@@ -1,3 +1,8 @@
+## Transfer Seurat object via matrices
+
+A function to save the important matrices from a Seurat object, to build an AnnData object in Python.
+
+```
 seurat_to_matrices <- function(seurat_object, rds_path, output_folder, velocity_object, integration_object) {
   if(missing(seurat_object)) seurat_object <- NULL
   if(missing(rds_path)) rds_path <- NULL
@@ -48,3 +53,4 @@ seurat_to_matrices <- function(seurat_object, rds_path, output_folder, velocity_
     write.csv(seuset[[i[1]]]@meta.features[,c("vst.variance.standardized", "vst.variable")], paste0(output_folder,"/","seurat_HVG.csv"), quote = FALSE)
   }
 }
+```
