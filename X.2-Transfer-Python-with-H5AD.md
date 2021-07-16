@@ -2,6 +2,7 @@
 
 A function to save the Seurat object as H5AD file, to build an AnnData object in Python.
 
+```
 seurat_to_python <- function(seurat_object, rds_path, dataset_name, output_folder, velocity_object, integration_object, h5ad_object, h5ad_scaled_counts) {
   if(missing(rds_path)) rds_path <- NULL
   if(missing(seurat_object)) seurat_object <- NULL
@@ -131,4 +132,4 @@ seurat_to_python <- function(seurat_object, rds_path, dataset_name, output_folde
 
 }
 
-
+```
